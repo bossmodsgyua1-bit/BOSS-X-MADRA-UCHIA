@@ -1,0 +1,3706 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-color="red">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>BOSS × MADARA — PREDICTOR</title>
+    <link href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        /* ════════════════════════════════════════
+           GLOBAL
+           ════════════════════════════════════════ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'MuseoModerno', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            background: #0a0000;
+            color: #eaeef8;
+            transition: background 0.4s, color 0.4s;
+        }
+
+        /* ════════════════════════════════════════
+           LOGIN OVERLAY
+           ════════════════════════════════════════ */
+        #loginOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: #0a0000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            overflow: hidden;
+        }
+        #loginOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96);
+        }
+
+        .login-bg-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        .login-bg-layer .sharingan-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(220, 20, 20, 0.10);
+            animation: spinRing 20s linear infinite;
+        }
+        .login-bg-layer .sharingan-ring:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -200px;
+            border-width: 3px;
+            border-color: rgba(200, 20, 20, 0.07);
+            animation-duration: 25s;
+        }
+        .login-bg-layer .sharingan-ring:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -120px;
+            left: -150px;
+            border-color: rgba(220, 30, 30, 0.08);
+            animation-duration: 18s;
+            animation-direction: reverse;
+        }
+        .login-bg-layer .sharingan-ring:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-color: rgba(255, 50, 50, 0.06);
+            animation-duration: 12s;
+        }
+        @keyframes spinRing {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+        .login-bg-layer .blood-drip {
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(180deg, rgba(180, 0, 0, 0.3), transparent);
+            animation: dripFall linear infinite;
+        }
+        .login-bg-layer .blood-drip:nth-child(4) {
+            height: 180px;
+            left: 8%;
+            top: -180px;
+            animation-duration: 6s;
+            animation-delay: 1s;
+        }
+        .login-bg-layer .blood-drip:nth-child(5) {
+            height: 120px;
+            right: 15%;
+            top: -120px;
+            animation-duration: 7.5s;
+            animation-delay: 3s;
+        }
+        .login-bg-layer .blood-drip:nth-child(6) {
+            height: 200px;
+            left: 45%;
+            top: -200px;
+            animation-duration: 5.5s;
+            animation-delay: 5s;
+        }
+        @keyframes dripFall {
+            0% {
+                transform: translateY(0) scaleY(1);
+                opacity: 0.4;
+            }
+            80% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(110vh) scaleY(0.4);
+                opacity: 0;
+            }
+        }
+        .login-bg-layer .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+        .login-bg-layer .glow-orb.g1 {
+            width: 400px;
+            height: 400px;
+            top: -150px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(200, 0, 0, 0.18), transparent 70%);
+            animation: orbFloat1 14s ease-in-out infinite;
+        }
+        .login-bg-layer .glow-orb.g2 {
+            width: 350px;
+            height: 350px;
+            bottom: -100px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(180, 0, 0, 0.15), transparent 70%);
+            animation: orbFloat2 18s ease-in-out infinite;
+        }
+        .login-bg-layer .glow-orb.g3 {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(220, 30, 30, 0.10), transparent 70%);
+            animation: orbFloat3 10s ease-in-out infinite;
+        }
+        @keyframes orbFloat1 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(40px, -30px) scale(1.15);
+            }
+        }
+        @keyframes orbFloat2 {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-35px, 25px) scale(1.1);
+            }
+        }
+        @keyframes orbFloat3 {
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0.7;
+            }
+        }
+
+        #loginOverlay .login-card {
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            z-index: 2;
+            background: rgba(8, 0, 0, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1.5px solid rgba(200, 30, 30, 0.50);
+            border-radius: 34px;
+            padding: 32px 24px 26px;
+            box-shadow: 0 0 60px rgba(200, 0, 0, 0.25), inset 0 0 60px rgba(200, 0, 0, 0.05);
+            text-align: center;
+            animation: cardEntrance 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes cardEntrance {
+            from {
+                transform: scale(0.85) translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        #loginOverlay .login-card .login-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 8px;
+            border-radius: 50%;
+            padding: 6px;
+            background: radial-gradient(circle, #8b0000, #3a0000);
+            box-shadow: 0 0 40px rgba(200, 0, 0, 0.6), inset 0 0 40px rgba(200, 0, 0, 0.2);
+            position: relative;
+            animation: logoPulse 3s ease-in-out infinite;
+        }
+        #loginOverlay .login-card .login-logo::after {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            border: 2px solid rgba(200, 30, 30, 0.2);
+            animation: spinRing 8s linear infinite;
+        }
+        @keyframes logoPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 40px rgba(200, 0, 0, 0.6);
+            }
+            50% {
+                box-shadow: 0 0 70px rgba(220, 30, 30, 0.9);
+            }
+        }
+        #loginOverlay .login-card .login-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid rgba(200, 30, 30, 0.6);
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(200, 0, 0, 0.4));
+        }
+        #loginOverlay .login-card .login-title {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 26px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff1a1a, #cc0000, #ff3333);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(200, 0, 0, 0.4);
+            letter-spacing: 2px;
+            margin-bottom: -4px;
+        }
+        #loginOverlay .login-card .login-title .madara {
+            font-family: 'MuseoModerno', sans-serif;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff4444, #990000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        #loginOverlay .login-card .login-sub {
+            font-size: 11px;
+            color: #aa4444;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            text-shadow: 0 0 20px rgba(200, 0, 0, 0.3);
+        }
+        #loginOverlay .login-card .login-sub i {
+            margin-right: 4px;
+            color: #cc2222;
+        }
+        .animate-text {
+            display: inline-block;
+            animation: textGlow 2.5s ease-in-out infinite alternate;
+        }
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(200, 0, 0, 0.3), 0 0 20px rgba(200, 0, 0, 0.1);
+                color: #aa4444;
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(255, 50, 50, 0.6), 0 0 40px rgba(200, 0, 0, 0.3);
+                color: #ff6666;
+            }
+        }
+        #loginOverlay .login-card .device-box {
+            background: rgba(100, 0, 0, 0.12);
+            border: 1px solid rgba(200, 30, 30, 0.25);
+            border-radius: 18px;
+            padding: 14px 16px;
+            text-align: left;
+            margin-bottom: 14px;
+            box-shadow: inset 0 0 30px rgba(200, 0, 0, 0.04);
+        }
+        #loginOverlay .login-card .device-box .device-label {
+            font-size: 9.5px;
+            color: #cc6666;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        #loginOverlay .login-card .device-box .device-label i {
+            margin-right: 5px;
+            color: #cc3333;
+        }
+        #loginOverlay .login-card .device-box .device-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        #loginOverlay .login-card .device-box .device-id {
+            font-size: 11px;
+            color: #f0d0d0;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-family: 'MuseoModerno', monospace;
+            letter-spacing: 0.5px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 12px;
+            border-radius: 12px;
+            flex: 1;
+            border: 1px solid rgba(200, 30, 30, 0.15);
+            text-align: center;
+        }
+        #loginOverlay .login-card .device-box .copy-btn {
+            background: linear-gradient(135deg, #990000, #cc0000);
+            border: 0;
+            border-radius: 12px;
+            padding: 8px 14px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(200, 0, 0, 0.3);
+        }
+        #loginOverlay .login-card .device-box .copy-btn:active {
+            transform: scale(0.88);
+        }
+        #loginOverlay .login-card .device-box .copy-btn.copied {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+        }
+        #loginOverlay .login-card .login-input {
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 16px;
+            border: 1.5px solid rgba(200, 30, 30, 0.25);
+            background: rgba(0, 0, 0, 0.45);
+            color: #f0d0d0;
+            font-size: 12px;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.3s ease;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 0.5px;
+            font-family: 'MuseoModerno', monospace;
+        }
+        #loginOverlay .login-card .login-input::placeholder {
+            color: #663333;
+            font-weight: 500;
+            font-size: 10.5px;
+            letter-spacing: 1px;
+            font-family: 'MuseoModerno', sans-serif;
+        }
+        #loginOverlay .login-card .login-input:focus {
+            border-color: #cc2222;
+            box-shadow: 0 0 25px rgba(200, 20, 20, 0.35);
+            animation: inputGlow 1.2s infinite alternate;
+        }
+        @keyframes inputGlow {
+            from {
+                box-shadow: 0 0 15px rgba(200, 20, 20, 0.25);
+            }
+            to {
+                box-shadow: 0 0 35px rgba(220, 40, 40, 0.5);
+            }
+        }
+        #loginOverlay .login-card .login-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 18px;
+            padding: 16px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #8b0000, #cc0000, #990000);
+            box-shadow: 0 8px 30px rgba(200, 0, 0, 0.45);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 2px;
+            font-family: 'MuseoModerno', sans-serif;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+        }
+        #loginOverlay .login-card .login-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 20px rgba(200, 0, 0, 0.7);
+        }
+        #loginOverlay .login-card .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        #loginOverlay .login-card .login-btn .btn-icon {
+            margin-right: 8px;
+        }
+        #loginOverlay .login-card .login-error {
+            font-size: 11px;
+            font-weight: 800;
+            margin-top: 10px;
+            min-height: 16px;
+            letter-spacing: 0.5px;
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.3);
+        }
+        #loginOverlay .login-card .login-error.success {
+            color: #4ade80;
+            text-shadow: 0 0 20px rgba(74, 222, 128, 0.3);
+        }
+        #loginOverlay .login-card .sub-info {
+            background: rgba(100, 0, 0, 0.08);
+            border: 1px solid rgba(200, 30, 30, 0.15);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-top: 14px;
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+        #loginOverlay .login-card .sub-info.show {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        #loginOverlay .login-card .sub-info .sub-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        #loginOverlay .login-card .sub-info .sub-info-row:last-child {
+            margin-bottom: 0;
+        }
+        #loginOverlay .login-card .sub-info .sub-info-label {
+            font-size: 9px;
+            color: #aa6666;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        #loginOverlay .login-card .sub-info .sub-info-label i {
+            margin-right: 4px;
+            color: #cc4444;
+        }
+        #loginOverlay .login-card .sub-info .sub-info-value {
+            font-size: 12px;
+            font-weight: 800;
+            color: #f0d0d0;
+            font-family: 'MuseoModerno', monospace;
+        }
+        #loginOverlay .login-card .sub-info .sub-info-value.active {
+            color: #4ade80;
+        }
+        #loginOverlay .login-card .sub-info .sub-info-value.expired {
+            color: #f87171;
+        }
+        #loginOverlay .login-card .sub-info .sub-info-value.primium {
+            color: #facc15;
+            text-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
+        }
+        #loginOverlay .login-card .sub-info .sub-info-value.free {
+            color: #9ca3af;
+        }
+        #loginOverlay .login-card .sub-info .sub-info-divider {
+            border: none;
+            border-top: 1px solid rgba(200, 30, 30, 0.10);
+            margin: 6px 0;
+        }
+        #loginOverlay .login-card .sub-info .sub-status-badge {
+            display: inline-block;
+            padding: 3px 14px;
+            border-radius: 999px;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        #loginOverlay .login-card .sub-info .sub-status-active {
+            background: rgba(34, 197, 94, 0.12);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.15);
+        }
+        #loginOverlay .login-card .sub-info .sub-status-expired {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.15);
+        }
+        #loginOverlay .login-card .sub-info .sub-status-primium {
+            background: rgba(250, 204, 21, 0.12);
+            color: #facc15;
+            border: 1px solid rgba(250, 204, 21, 0.15);
+        }
+        #loginOverlay .login-card .sub-info .sub-status-none {
+            background: rgba(107, 114, 128, 0.10);
+            color: #9ca3af;
+            border: 1px solid rgba(107, 114, 128, 0.12);
+        }
+        #loginOverlay .login-card .login-footer {
+            font-size: 8.5px;
+            color: #663333;
+            margin-top: 14px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        #loginOverlay .login-card .login-footer i {
+            color: #882222;
+            margin: 0 4px;
+        }
+        #loginOverlay .login-card .loader {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            border-top-color: #ff3333;
+            border-radius: 50%;
+            animation: spinLoader 0.7s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spinLoader {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        #loginOverlay .login-card .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        /* ════════════════════════════════════════
+           MAIN APP
+           ════════════════════════════════════════ */
+        #mainApp {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+            min-height: 100vh;
+            background: #06060f;
+            color: #eaeef8;
+        }
+        #mainApp.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        :root {
+            --accent: #ff4757;
+            --accent-dim: rgba(255, 71, 87, 0.12);
+            --accent-glow: 0 0 32px rgba(255, 71, 87, 0.30);
+            --accent-rgb: 255, 71, 87;
+            --green: #00e676;
+            --red: #ff4757;
+            --blue: #4d90fe;
+            --purple: #b57bee;
+            --orange: #ff9800;
+            --gold: #ffd700;
+            --r: 18px;
+            --r-sm: 12px;
+            --r-xs: 8px;
+            --bg: #06060f;
+            --bg-2: #0b0b18;
+            --bg-3: #111120;
+            --bg-card: rgba(16, 16, 30, 0.85);
+            --bg-card2: rgba(20, 20, 38, 0.9);
+            --border: rgba(255, 255, 255, 0.06);
+            --border-accent: rgba(var(--accent-rgb), 0.22);
+            --text: #eaeef8;
+            --text-muted: #4a4a72;
+            --text-sub: #7070a0;
+            --header-bg: rgba(6, 6, 15, 0.92);
+            --nav-bg: rgba(6, 6, 15, 0.96);
+            --input-bg: rgba(18, 18, 34, 0.9);
+            --shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        [data-theme="light"] {
+            --bg: #f5f7ff;
+            --bg-2: #edeffb;
+            --bg-3: #dfe3f5;
+            --bg-card: rgba(255, 255, 255, 0.92);
+            --bg-card2: rgba(250, 251, 255, 0.96);
+            --border: rgba(0, 0, 0, 0.06);
+            --border-accent: rgba(var(--accent-rgb), 0.28);
+            --text: #0d0d2b;
+            --text-muted: #8890c0;
+            --text-sub: #6068a0;
+            --header-bg: rgba(245, 246, 255, 0.94);
+            --nav-bg: rgba(245, 246, 255, 0.96);
+            --input-bg: rgba(240, 242, 255, 0.8);
+            --shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+            --glass: rgba(255, 255, 255, 0.5);
+        }
+
+        [data-color="lime"] {
+            --accent: #c8f53c;
+            --accent-dim: rgba(200, 245, 60, 0.12);
+            --accent-glow: 0 0 32px rgba(200, 245, 60, 0.30);
+            --accent-rgb: 200, 245, 60;
+        }
+        [data-color="orange"] {
+            --accent: #ff9800;
+            --accent-dim: rgba(255, 152, 0, 0.12);
+            --accent-glow: 0 0 32px rgba(255, 152, 0, 0.30);
+            --accent-rgb: 255, 152, 0;
+        }
+        [data-color="yellow"] {
+            --accent: #ffd700;
+            --accent-dim: rgba(255, 215, 0, 0.12);
+            --accent-glow: 0 0 32px rgba(255, 215, 0, 0.30);
+            --accent-rgb: 255, 215, 0;
+        }
+        [data-color="purple"] {
+            --accent: #b57bee;
+            --accent-dim: rgba(181, 123, 238, 0.12);
+            --accent-glow: 0 0 32px rgba(181, 123, 238, 0.30);
+            --accent-rgb: 181, 123, 238;
+        }
+        [data-color="green"] {
+            --accent: #00e676;
+            --accent-dim: rgba(0, 230, 118, 0.12);
+            --accent-glow: 0 0 32px rgba(0, 230, 118, 0.30);
+            --accent-rgb: 0, 230, 118;
+        }
+        [data-color="blue"] {
+            --accent: #4d90fe;
+            --accent-dim: rgba(77, 144, 254, 0.12);
+            --accent-glow: 0 0 32px rgba(77, 144, 254, 0.30);
+            --accent-rgb: 77, 144, 254;
+        }
+
+        #mainApp .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(ellipse 80% 60% at 10% 0%, rgba(var(--accent-rgb), 0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 90% 100%, rgba(77, 144, 254, 0.06) 0%, transparent 55%),
+                radial-gradient(ellipse 50% 40% at 50% 50%, rgba(181, 123, 238, 0.04) 0%, transparent 60%);
+        }
+        #mainApp .bg-noise {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 200px 200px;
+        }
+        #mainApp .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(var(--accent-rgb), 0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(var(--accent-rgb), 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+        }
+        #mainApp .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(110px);
+        }
+        #mainApp .orb1 {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            left: -200px;
+            background: radial-gradient(circle, rgba(var(--accent-rgb), 0.18), transparent 70%);
+            animation: orbFloat1 20s ease-in-out infinite;
+            opacity: 0.5;
+        }
+        #mainApp .orb2 {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            right: -150px;
+            background: radial-gradient(circle, rgba(77, 144, 254, 0.13), transparent 70%);
+            animation: orbFloat2 24s ease-in-out infinite;
+            opacity: 0.4;
+        }
+        #mainApp .orb3 {
+            width: 350px;
+            height: 350px;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(181, 123, 238, 0.10), transparent 70%);
+            animation: orbFloat3 16s ease-in-out infinite;
+            opacity: 0.35;
+        }
+        #mainApp .scanline {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.25), transparent);
+            z-index: 1;
+            animation: scanMove 10s linear infinite;
+            pointer-events: none;
+            opacity: 1;
+        }
+        @keyframes scanMove {
+            0% {
+                top: -2px;
+            }
+            100% {
+                top: 100vh;
+            }
+        }
+        #mainApp .particles-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        #mainApp .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: particleDrift linear infinite;
+            opacity: 0;
+        }
+        @keyframes particleDrift {
+            0% {
+                transform: translateY(110vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(var(--drift)) scale(1);
+                opacity: 0;
+            }
+        }
+        #mainApp #bg-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ─── header ─── */
+        #mainApp .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s;
+        }
+        #mainApp .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #mainApp .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            box-shadow: var(--accent-glow);
+            flex-shrink: 0;
+        }
+        #mainApp .brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        #mainApp .brand-text .brand-name {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+            text-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
+        }
+        #mainApp .brand-text .brand-sub {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 8.5px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-top: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        #mainApp .header-right {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        #mainApp .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 230, 118, 0.09);
+            border: 1px solid rgba(0, 230, 118, 0.18);
+            border-radius: 20px;
+            padding: 5px 11px;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--green);
+            letter-spacing: 1.5px;
+        }
+        #mainApp .live-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulseDot 1.5s infinite;
+        }
+        @keyframes pulseDot {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 5px rgba(0, 230, 118, 0);
+            }
+        }
+        #mainApp .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--accent);
+            box-shadow: var(--accent-glow);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        #mainApp .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ─── scroll container ─── */
+        #mainApp .scroll-container {
+            margin-top: 64px;
+            padding-bottom: 90px;
+            position: relative;
+            z-index: 1;
+        }
+        #mainApp .page {
+            display: none;
+        }
+        #mainApp .page.active {
+            display: block;
+            animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ─── tabs ─── */
+        #mainApp .tabs-wrap {
+            padding: 14px 14px 10px;
+            display: flex;
+            gap: 7px;
+        }
+        #mainApp .tab-btn {
+            flex: 1;
+            text-align: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 10px 4px;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.25s;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+        #mainApp .tab-btn.active {
+            background: var(--accent-dim);
+            border-color: rgba(var(--accent-rgb), 0.28);
+            color: var(--accent);
+            box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.12);
+        }
+
+        /* ─── period strip ─── */
+        #mainApp .period-strip {
+            margin: 0 14px 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 92% 100%, 0 100%);
+        }
+        #mainApp .period-strip::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent), rgba(var(--accent-rgb), 0.3));
+            border-radius: 0 2px 2px 0;
+        }
+        #mainApp .period-label {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        #mainApp .period-id {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            margin-top: 4px;
+        }
+        #mainApp .timer-display {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 4px;
+            text-shadow: var(--accent-glow);
+            animation: timerPulse 1s ease-in-out infinite alternate;
+        }
+        @keyframes timerPulse {
+            0% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.6;
+            }
+        }
+
+        /* ─── main pred card ─── */
+        #mainApp .main-pred-card {
+            margin: 0 14px 12px;
+            background: var(--bg-card);
+            border: 1px solid rgba(var(--accent-rgb), 0.18);
+            border-radius: 22px;
+            padding: 22px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(var(--accent-rgb), 0.07), var(--shadow);
+            backdrop-filter: blur(24px);
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 94% 100%, 0 100%);
+            animation: floatCard 5s ease-in-out infinite;
+        }
+        @keyframes floatCard {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        #mainApp .main-pred-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 70% 0%, rgba(var(--accent-rgb), 0.06), transparent 65%);
+            pointer-events: none;
+        }
+        #mainApp .main-pred-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 90px;
+            height: 90px;
+            background: conic-gradient(from 0deg, var(--accent), transparent 35%);
+            opacity: 0.10;
+            border-radius: 0 22px 0 90px;
+            animation: cornerSpin 10s linear infinite;
+        }
+        @keyframes cornerSpin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        #mainApp .pred-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 18px;
+        }
+        #mainApp .pred-meta-label {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        #mainApp .algo-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        #mainApp .algo-tag {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 8.5px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 6px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        #mainApp .algo-tag.pattern {
+            background: rgba(77, 144, 254, 0.12);
+            color: var(--blue);
+            border: 1px solid rgba(77, 144, 254, 0.2);
+        }
+        #mainApp .algo-tag.streak {
+            background: rgba(255, 152, 0, 0.12);
+            color: var(--orange);
+            border: 1px solid rgba(255, 152, 0, 0.2);
+        }
+        #mainApp .algo-tag.consensus {
+            background: var(--accent-dim);
+            color: var(--accent);
+            border: 1px solid rgba(var(--accent-rgb), 0.2);
+        }
+        #mainApp .confidence-ring-wrap {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            flex-shrink: 0;
+        }
+        #mainApp .conf-ring-svg {
+            transform: rotate(-90deg);
+            display: block;
+        }
+        #mainApp .conf-ring-bg {
+            fill: none;
+            stroke: var(--bg-3);
+            stroke-width: 5;
+        }
+        #mainApp .conf-ring-fill {
+            fill: none;
+            stroke-width: 5;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #mainApp .conf-center-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        #mainApp .conf-pct {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+        #mainApp .conf-label {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 7.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        #mainApp .pred-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+        #mainApp .pred-result-big {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+        }
+        #mainApp .pred-result-big.BIG {
+            color: var(--accent);
+            text-shadow: 0 0 50px rgba(var(--accent-rgb), 0.55);
+            animation: bigPulse 2.2s ease-in-out infinite;
+        }
+        #mainApp .pred-result-big.SMALL {
+            color: var(--blue);
+            text-shadow: 0 0 50px rgba(77, 144, 254, 0.55);
+            animation: bigPulse 2.2s ease-in-out infinite;
+        }
+        #mainApp .pred-result-big.pending {
+            color: var(--text-muted);
+            text-shadow: none;
+        }
+        @keyframes bigPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.04);
+            }
+        }
+        #mainApp .pred-num-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+        #mainApp .pred-num-label {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        #mainApp .pred-num {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 50px;
+            font-weight: 800;
+            color: var(--text);
+            line-height: 1;
+        }
+        #mainApp .pred-source-badge {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        #mainApp .pred-source-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* ─── streak + pattern ─── */
+        #mainApp .streak-pattern-row {
+            margin: 0 14px 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        #mainApp .sp-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            animation: floatCard 7s ease-in-out infinite;
+        }
+        #mainApp .sp-card-label {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        #mainApp .streak-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        #mainApp .streak-icon {
+            font-size: 24px;
+        }
+        #mainApp .streak-val {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+        #mainApp .streak-type {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9.5px;
+            color: var(--text-sub);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+        #mainApp .pattern-bubbles {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        #mainApp .pb {
+            width: 27px;
+            height: 27px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        #mainApp .pb.B {
+            background: rgba(var(--accent-rgb), 0.12);
+            color: var(--accent);
+            border: 1px solid rgba(var(--accent-rgb), 0.22);
+        }
+        #mainApp .pb.S {
+            background: rgba(77, 144, 254, 0.12);
+            color: var(--blue);
+            border: 1px solid rgba(77, 144, 254, 0.22);
+        }
+        #mainApp .pb.next {
+            background: var(--accent);
+            color: #06060f;
+            animation: pulseNext 1.6s infinite;
+        }
+        @keyframes pulseNext {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.5);
+            }
+            50% {
+                box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0);
+            }
+        }
+
+        /* ─── stats ─── */
+        #mainApp .stats-section {
+            margin: 0 14px 12px;
+        }
+        #mainApp .section-label {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 11px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        #mainApp .section-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+        #mainApp .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 9px;
+        }
+        #mainApp .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 14px 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            transition: transform 0.3s;
+        }
+        #mainApp .stat-box:hover {
+            transform: translateY(-4px);
+        }
+        #mainApp .stat-ring-wrap {
+            position: relative;
+            width: 46px;
+            height: 46px;
+        }
+        #mainApp .stat-ring-svg {
+            transform: rotate(-90deg);
+            display: block;
+        }
+        #mainApp .stat-ring-bg {
+            fill: none;
+            stroke: var(--bg-3);
+            stroke-width: 4;
+        }
+        #mainApp .stat-ring-fill {
+            fill: none;
+            stroke-width: 4;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.9s;
+        }
+        #mainApp .stat-val {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+        }
+        #mainApp .stat-name {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 7.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* ─── nav bar ─── */
+        #mainApp .nav-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 68px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(28px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+        #mainApp .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.25s;
+            padding: 6px 12px;
+            background: transparent;
+            border: 0;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        #mainApp .nav-item.active {
+            color: var(--accent);
+        }
+        #mainApp .nav-item i {
+            font-size: 18px;
+        }
+
+        /* ─── toast ─── */
+        #mainApp #toast {
+            position: fixed;
+            bottom: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 14px 26px;
+            border-radius: 16px;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+            transition: 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2000;
+            background: var(--bg-card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        #mainApp #toast.show {
+            bottom: 78px;
+        }
+        #mainApp #toast.win {
+            border-left: 4px solid var(--green);
+        }
+        #mainApp #toast.loss {
+            border-left: 4px solid var(--red);
+        }
+
+        /* ─── history ─── */
+        #mainApp .page-title {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text);
+            padding: 22px 18px 14px;
+            letter-spacing: -0.5px;
+        }
+        #mainApp .log-card {
+            margin: 0 14px 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 15px 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.3s ease;
+            transition: transform 0.2s;
+            backdrop-filter: blur(16px);
+        }
+        #mainApp .log-card:active {
+            transform: scale(0.98);
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        #mainApp .log-card.log-win {
+            border-left: 3px solid var(--green);
+        }
+        #mainApp .log-card.log-loss {
+            border-left: 3px solid var(--red);
+        }
+        #mainApp .log-row1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 11px;
+        }
+        #mainApp .log-period-id {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+        #mainApp .log-time-tag {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9.5px;
+            color: var(--text-muted);
+            background: var(--bg-3);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        #mainApp .log-row2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #mainApp .log-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        #mainApp .log-item-label {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 8.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        #mainApp .log-item-val {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+        }
+        #mainApp .log-item-val.B {
+            color: var(--accent);
+        }
+        #mainApp .log-item-val.S {
+            color: var(--blue);
+        }
+        #mainApp .log-badge {
+            padding: 7px 14px;
+            border-radius: 9px;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        #mainApp .log-badge.win {
+            background: rgba(0, 230, 118, 0.09);
+            color: var(--green);
+            border: 1px solid rgba(0, 230, 118, 0.18);
+        }
+        #mainApp .log-badge.loss {
+            background: rgba(255, 71, 87, 0.09);
+            color: var(--red);
+            border: 1px solid rgba(255, 71, 87, 0.18);
+        }
+
+        /* ─── profile ─── */
+        #mainApp .profile-wrap {
+            padding: 0 14px;
+        }
+        #mainApp .profile-hero {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(24px);
+            clip-path: polygon(0 0, 100% 0, 100% 88%, 93% 100%, 0 100%);
+        }
+        #mainApp .profile-avatar-lg {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent);
+            box-shadow: var(--accent-glow);
+        }
+        #mainApp .profile-avatar-lg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        #mainApp .profile-name {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text);
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+        #mainApp .profile-tag {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--accent);
+            background: var(--accent-dim);
+            border: 1px solid rgba(var(--accent-rgb), 0.22);
+            padding: 5px 16px;
+            border-radius: 20px;
+            z-index: 1;
+            letter-spacing: 0.5px;
+        }
+        #mainApp .profile-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        #mainApp .profile-stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+        #mainApp .pscard-label {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+        #mainApp .pscard-val {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text);
+        }
+        #mainApp .settings-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+        #mainApp .settings-title {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        #mainApp .theme-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        #mainApp .theme-toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        #mainApp .toggle-switch {
+            width: 58px;
+            height: 30px;
+            border-radius: 15px;
+            background: var(--bg-3);
+            border: 1px solid var(--border);
+            position: relative;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex-shrink: 0;
+        }
+        #mainApp .toggle-switch.on {
+            background: var(--accent);
+        }
+        #mainApp .toggle-knob {
+            width: 24px;
+            height: 24px;
+            border-radius: 12px;
+            background: white;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        #mainApp .toggle-switch.on .toggle-knob {
+            transform: translateX(28px);
+        }
+        #mainApp .color-themes-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 9px;
+            margin-top: 6px;
+        }
+        #mainApp .color-swatch {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 11px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        #mainApp .color-swatch.active {
+            border-color: var(--text);
+            transform: scale(1.12);
+            box-shadow: 0 0 14px rgba(0, 0, 0, 0.15);
+        }
+        #mainApp .anim-toggle-row {
+            display: flex;
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+        #mainApp .anim-btn {
+            flex: 1;
+            padding: 10px 6px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card2);
+            cursor: pointer;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        #mainApp .anim-btn.off-btn {
+            border-color: var(--red);
+            color: var(--red);
+            background: rgba(255, 71, 87, 0.08);
+        }
+        #mainApp .anim-btn.on-btn {
+            border-color: var(--green);
+            color: var(--green);
+            background: rgba(0, 230, 118, 0.08);
+        }
+        #mainApp .fx-btns {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 7px;
+        }
+        #mainApp .fx-btn {
+            padding: 9px 4px;
+            border-radius: 11px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card2);
+            cursor: pointer;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 8.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        #mainApp .fx-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--accent-dim);
+        }
+        #mainApp .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-family: 'MuseoModerno', sans-serif;
+        }
+        #mainApp .empty-state i {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        /* ─── GAMES GRID ─── */
+        #mainApp .games-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            padding: 0 14px 14px;
+        }
+        #mainApp .game-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+            text-align: center;
+        }
+        #mainApp .game-card:active {
+            transform: scale(0.96);
+        }
+        #mainApp .game-card .game-img-wrap {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: var(--bg-2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #mainApp .game-card .game-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        #mainApp .game-card:hover .game-img {
+            transform: scale(1.03);
+        }
+        #mainApp .game-card .game-name {
+            padding: 10px 8px 12px;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: 0.5px;
+        }
+        #mainApp .game-card .game-name small {
+            display: block;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 8px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+
+        /* ─── CONTACT ─── */
+        #mainApp .contact-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(16px);
+        }
+        #mainApp .contact-title {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        #mainApp .contact-btn {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-card2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: var(--text);
+        }
+        #mainApp .contact-btn.telegram {
+            border-color: rgba(41, 182, 246, 0.25);
+        }
+        #mainApp .contact-btn.telegram:hover,
+        #mainApp .contact-btn.telegram:active {
+            background: rgba(41, 182, 246, 0.08);
+            border-color: rgba(41, 182, 246, 0.4);
+        }
+        #mainApp .contact-btn.developer {
+            border-color: rgba(var(--accent-rgb), 0.2);
+        }
+        #mainApp .contact-btn.developer:hover,
+        #mainApp .contact-btn.developer:active {
+            background: var(--accent-dim);
+            border-color: rgba(var(--accent-rgb), 0.35);
+        }
+        #mainApp .contact-btn-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        #mainApp .contact-btn-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        #mainApp .contact-btn.telegram .contact-btn-icon {
+            border-color: rgba(41, 182, 246, 0.3);
+        }
+        #mainApp .contact-btn.developer .contact-btn-icon {
+            border-color: rgba(var(--accent-rgb), 0.3);
+        }
+        #mainApp .contact-btn-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex: 1;
+        }
+        #mainApp .contact-btn-name {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        #mainApp .contact-btn.telegram .contact-btn-name {
+            color: #29b6f6;
+        }
+        #mainApp .contact-btn.developer .contact-btn-name {
+            color: var(--accent);
+        }
+        #mainApp .contact-btn-desc {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        #mainApp .contact-btn-arrow {
+            margin-left: auto;
+            color: var(--text-muted);
+        }
+
+        /* ════════════════════════════════════════
+           PREMIUM RESULT POPUP
+           ════════════════════════════════════════ */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 5, 25, 0.4);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 20px;
+        }
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .popup-box {
+            background: rgba(25, 15, 45, 0.78);
+            border: 2px solid rgba(124, 58, 237, 0.5);
+            box-shadow: 0 25px 65px rgba(124, 58, 237, 0.45), inset 0 0 25px rgba(124, 58, 237, 0.15);
+            width: 100%;
+            max-width: 360px;
+            border-radius: 28px;
+            padding: 26px 20px;
+            text-align: center;
+            transform: scale(0.8) translateY(30px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .popup-overlay.active .popup-box {
+            transform: scale(1) translateY(0);
+        }
+
+        .popup-box.win-border {
+            border-color: rgba(34, 197, 94, 0.65);
+            box-shadow: 0 25px 65px rgba(34, 197, 94, 0.35), inset 0 0 25px rgba(34, 197, 94, 0.1);
+        }
+        .popup-box.loss-border {
+            border-color: rgba(239, 68, 68, 0.65);
+            box-shadow: 0 25px 65px rgba(239, 68, 68, 0.35), inset 0 0 25px rgba(239, 68, 68, 0.1);
+        }
+
+        .popup-img-wrapper {
+            width: 95px;
+            height: 95px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.5);
+        }
+        .popup-box.win-border .popup-img-wrapper {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5);
+        }
+        .popup-box.loss-border .popup-img-wrapper {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+        }
+        .popup-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+
+        .popup-status-text {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+            font-family: 'MuseoModerno', sans-serif;
+        }
+        .text-win {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(34, 197, 94, 0.3);
+        }
+        .text-loss {
+            background: linear-gradient(135deg, #f87171, #ef4444);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .popup-sub-type {
+            font-size: 15px;
+            font-weight: 800;
+            color: #e2d5ff;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-family: 'MuseoModerno', sans-serif;
+        }
+        .popup-details-box {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        .popup-detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+        .popup-detail-row:last-child {
+            margin-bottom: 0;
+        }
+        .p-label {
+            color: #9a84da;
+            font-weight: 700;
+            font-family: 'MuseoModerno', sans-serif;
+        }
+        .p-val {
+            color: #ffffff;
+            font-weight: 800;
+            font-family: 'MuseoModerno', monospace;
+        }
+
+        .p-badge {
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-weight: 900;
+            font-size: 11px;
+            font-family: 'MuseoModerno', sans-serif;
+        }
+        .p-badge.b-win {
+            background: rgba(34, 197, 94, 0.2);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+        .p-badge.b-loss {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .popup-close-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 14px;
+            padding: 12px;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
+            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.35);
+            cursor: pointer;
+            transition: 0.2s;
+            letter-spacing: 0.5px;
+            font-family: 'MuseoModerno', sans-serif;
+        }
+        .popup-box.win-border .popup-close-btn {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.35);
+        }
+        .popup-box.loss-border .popup-close-btn {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+        }
+        .popup-close-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* ════════════════════════════════════════
+           GAME OVERLAY — PERSISTENT (NO RELOAD)
+           ════════════════════════════════════════ */
+        #gameOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0a0000;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+        #gameOverlay.show {
+            display: flex;
+        }
+
+        #gameOverlay .game-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            background: rgba(0, 0, 0, 0.85);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            flex-shrink: 0;
+            gap: 10px;
+            z-index: 2;
+            min-height: 52px;
+        }
+        #gameOverlay .game-header .back-btn {
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'MuseoModerno', sans-serif;
+            font-weight: 600;
+            padding: 6px 10px;
+        }
+        #gameOverlay .game-header .back-btn:active {
+            transform: scale(0.92);
+        }
+        #gameOverlay .game-header .game-title {
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            flex: 1;
+            text-align: center;
+        }
+        #gameOverlay .game-header .game-title span {
+            color: var(--accent);
+        }
+
+        #gameOverlay .game-body {
+            flex: 1;
+            position: relative;
+            background: #fff;
+            min-height: 0;
+        }
+        #gameOverlay .game-body iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #fff;
+            display: block;
+        }
+        #gameOverlay .game-body .game-loading {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.2);
+            color: #333;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 14px;
+            gap: 10px;
+            pointer-events: none;
+        }
+        #gameOverlay .game-body .game-loading .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spinLoader 0.8s linear infinite;
+        }
+
+        /* ─── Bottom nav inside overlay ─── */
+        #gameOverlay .nav-bar-overlay {
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            height: 68px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(28px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-shrink: 0;
+            z-index: 2;
+        }
+        #gameOverlay .nav-bar-overlay .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.25s;
+            padding: 6px 12px;
+            background: transparent;
+            border: 0;
+            font-family: 'MuseoModerno', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        #gameOverlay .nav-bar-overlay .nav-item.active {
+            color: var(--accent);
+        }
+        #gameOverlay .nav-bar-overlay .nav-item i {
+            font-size: 18px;
+        }
+
+        /* ─── responsive ─── */
+        @media (max-width: 440px) {
+            #loginOverlay .login-card {
+                padding: 24px 16px 20px;
+                border-radius: 28px;
+            }
+            #loginOverlay .login-card .login-logo {
+                width: 100px;
+                height: 100px;
+            }
+            #loginOverlay .login-card .login-title {
+                font-size: 22px;
+            }
+            #mainApp .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            #mainApp .streak-pattern-row {
+                grid-template-columns: 1fr;
+            }
+            #mainApp .pred-result-big {
+                font-size: 40px;
+            }
+            #mainApp .pred-num {
+                font-size: 36px;
+            }
+            #mainApp .timer-display {
+                font-size: 24px;
+            }
+            #mainApp .profile-stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            #mainApp .games-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .popup-box {
+                padding: 20px 16px;
+            }
+            .popup-status-text {
+                font-size: 22px;
+            }
+            #gameOverlay .game-header .back-btn {
+                font-size: 12px;
+                padding: 4px 8px;
+            }
+            #gameOverlay .game-header .game-title {
+                font-size: 13px;
+            }
+        }
+        @media (max-width: 370px) {
+            #loginOverlay .login-card .login-title {
+                font-size: 18px;
+            }
+            #loginOverlay .login-card .login-logo {
+                width: 80px;
+                height: 80px;
+            }
+            #mainApp .pred-result-big {
+                font-size: 32px;
+            }
+            #mainApp .pred-num {
+                font-size: 28px;
+            }
+            #mainApp .timer-display {
+                font-size: 20px;
+            }
+            #mainApp .games-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ════════════════════════════════════════
+    LOGIN OVERLAY
+    ════════════════════════════════════════ -->
+    <div id="loginOverlay">
+        <div class="login-bg-layer">
+            <div class="sharingan-ring"></div>
+            <div class="sharingan-ring"></div>
+            <div class="sharingan-ring"></div>
+            <div class="blood-drip"></div>
+            <div class="blood-drip"></div>
+            <div class="blood-drip"></div>
+            <div class="glow-orb g1"></div>
+            <div class="glow-orb g2"></div>
+            <div class="glow-orb g3"></div>
+        </div>
+
+        <div class="login-card">
+            <div class="login-logo">
+                <img src="https://safe-amber-tuwxcnc8.edgeone.app/file_00000000205c7208b324323a7231fca5.png" alt="BOSS × MADARA" />
+            </div>
+            <div class="login-title">
+                BOSS <span class="madara">×</span> MADARA
+            </div>
+            <div class="login-sub">
+                <i class="fa-solid fa-eye animate-text"></i> <span class="animate-text">SHARINGAN LOCK</span>
+            </div>
+
+            <div class="device-box">
+                <div class="device-label">
+                    <i class="fa-solid fa-microchip"></i> YOUR DEVICE ID
+                </div>
+                <div class="device-row">
+                    <div class="device-id" id="deviceIdDisplay">BOSS-XXXX-XXXX</div>
+                    <button class="copy-btn" id="copyDeviceBtn" onclick="copyDeviceId()">
+                        <i class="fa-regular fa-clipboard"></i>
+                    </button>
+                </div>
+            </div>
+
+            <input class="login-input" id="deviceIdInput" type="text"
+            placeholder="PASTE YOUR DEVICE ID HERE"
+            autocomplete="off" maxlength="50" />
+
+            <button class="login-btn" id="loginBtn" onclick="handleLogin(event)">
+                <i class="fa-solid fa-shield-halved btn-icon"></i> VERIFY &amp; ENTER
+            </button>
+
+            <div class="login-error" id="loginError"></div>
+
+            <div class="sub-info" id="subInfo">
+                <hr class="sub-info-divider" />
+                <div class="sub-info-row">
+                    <span class="sub-info-label"><i class="fa-regular fa-calendar-check"></i> STATUS</span>
+                    <span id="subStatusBadge" class="sub-status-badge sub-status-none">CHECKING...</span>
+                </div>
+                <div class="sub-info-row">
+                    <span class="sub-info-label"><i class="fa-regular fa-clock"></i> DAYS LEFT</span>
+                    <span class="sub-info-value" id="subDaysLeft">--</span>
+                </div>
+                <div class="sub-info-row">
+                    <span class="sub-info-label"><i class="fa-regular fa-calendar"></i> EXPIRY</span>
+                    <span class="sub-info-value" id="subExpiryDate">--</span>
+                </div>
+                <div class="sub-info-row">
+                    <span class="sub-info-label"><i class="fa-solid fa-tag"></i> PLAN</span>
+                    <span class="sub-info-value" id="subPlan">--</span>
+                </div>
+            </div>
+
+            <div class="login-footer">
+                <i class="fa-solid fa-shield-halved"></i> UCHIHA CLAN · DEVICE LOCKED
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+    MAIN APP
+    ════════════════════════════════════════ -->
+    <div id="mainApp">
+        <div class="bg-mesh"></div>
+        <div class="bg-noise"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-orb orb1"></div>
+        <div class="bg-orb orb2"></div>
+        <div class="bg-orb orb3"></div>
+        <div class="scanline"></div>
+        <div class="particles-layer" id="particles"></div>
+        <canvas id="bg-canvas"></canvas>
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="brand-wrap">
+                <div class="brand-icon">
+                    <img src="https://safe-amber-tuwxcnc8.edgeone.app/file_00000000205c7208b324323a7231fca5.png" alt="BOSS" />
+                </div>
+                <div class="brand-text">
+                    <div class="brand-name">BOSS × MADARA</div>
+                    <div class="brand-sub">Uchiha Prediction Engine</div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+                <div class="avatar" onclick="logoutUser()">
+                    <img src="https://safe-amber-tuwxcnc8.edgeone.app/file_00000000205c7208b324323a7231fca5.png" alt="Exit" />
+                </div>
+            </div>
+        </header>
+
+        <!-- SCROLL CONTAINER -->
+        <div class="scroll-container">
+
+            <!-- HOME PAGE -->
+            <div id="home-page" class="page active">
+                <div class="tabs-wrap">
+                    <div class="tab-btn active" onclick="activateTab(this,30)">WIN GO<br />30S</div>
+                    <div class="tab-btn" onclick="activateTab(this,60)">WIN GO<br />1MIN</div>
+                    <div class="tab-btn" onclick="activateTab(this,180)">WIN GO<br />3MIN</div>
+                    <div class="tab-btn" onclick="activateTab(this,300)">WIN GO<br />5MIN</div>
+                </div>
+                <div class="period-strip">
+                    <div><div class="period-label">CURRENT PERIOD</div><div class="period-id" id="period-num">SYNCING...</div></div>
+                    <div style="text-align:right;"><div class="period-label">NEXT DRAW</div><div class="timer-display" id="timer">00:00</div></div>
+                </div>
+                <div class="main-pred-card">
+                    <div class="pred-top">
+                        <div>
+                            <div class="pred-meta-label">Final Prediction</div>
+                            <div class="algo-tags">
+                                <div class="algo-tag pattern">PATTERN</div>
+                                <div class="algo-tag streak">NEURAL</div>
+                                <div class="algo-tag consensus" id="main-consensus-tag">CONSENSUS</div>
+                            </div>
+                        </div>
+                        <div class="confidence-ring-wrap">
+                            <svg class="conf-ring-svg" viewBox="0 0 64 64" width="64" height="64">
+                                <circle class="conf-ring-bg" cx="32" cy="32" r="27"/>
+                                <circle class="conf-ring-fill" id="conf-ring" cx="32" cy="32" r="27" stroke="var(--accent)" stroke-dasharray="170" stroke-dashoffset="170"/>
+                            </svg>
+                            <div class="conf-center-text"><div class="conf-pct" id="conf-pct">--</div><div class="conf-label">CONF</div></div>
+                        </div>
+                    </div>
+                    <div class="pred-main">
+                        <div class="pred-result-big pending" id="predict-text">...</div>
+                        <div class="pred-num-block"><div class="pred-num-label">NUMBER</div><div class="pred-num" id="predict-num">?</div></div>
+                    </div>
+                    <div class="pred-source-badge"><div class="pred-source-dot" id="pred-source-dot" style="background:var(--accent)"></div><span id="pred-source-text">Dual AI Consensus Engine</span></div>
+                </div>
+                <div class="streak-pattern-row">
+                    <div class="sp-card"><div class="sp-card-label">Streak</div><div class="streak-display"><div class="streak-icon" id="streak-icon">▶</div><div><div class="streak-val" id="streak-count">0</div><div class="streak-type" id="streak-type">--</div></div></div></div>
+                    <div class="sp-card"><div class="sp-card-label">Pattern</div><div class="pattern-bubbles" id="pattern-display"><div style="font-family:'MuseoModerno',sans-serif;font-size:10px;color:var(--text-muted);font-weight:600;">COLLECTING...</div></div></div>
+                </div>
+                <div class="stats-section">
+                    <div class="section-label">Live Stats</div>
+                    <div class="stats-grid">
+                        <div class="stat-box"><div class="stat-ring-wrap"><svg class="stat-ring-svg" viewBox="0 0 46 46"><circle class="stat-ring-bg" cx="23" cy="23" r="19"/><circle class="stat-ring-fill" id="sr-win" cx="23" cy="23" r="19" stroke="var(--green)" stroke-dasharray="119" stroke-dashoffset="119"/></svg></div><div class="stat-val" style="color:var(--green)" id="stat-wins">0</div><div class="stat-name">WINS</div></div>
+                        <div class="stat-box"><div class="stat-ring-wrap"><svg class="stat-ring-svg" viewBox="0 0 46 46"><circle class="stat-ring-bg" cx="23" cy="23" r="19"/><circle class="stat-ring-fill" id="sr-loss" cx="23" cy="23" r="19" stroke="var(--red)" stroke-dasharray="119" stroke-dashoffset="119"/></svg></div><div class="stat-val" style="color:var(--red)" id="stat-loss">0</div><div class="stat-name">LOSS</div></div>
+                        <div class="stat-box"><div class="stat-ring-wrap"><svg class="stat-ring-svg" viewBox="0 0 46 46"><circle class="stat-ring-bg" cx="23" cy="23" r="19"/><circle class="stat-ring-fill" id="sr-total" cx="23" cy="23" r="19" stroke="var(--accent)" stroke-dasharray="119" stroke-dashoffset="119"/></svg></div><div class="stat-val" style="color:var(--accent)" id="stat-total">0</div><div class="stat-name">TOTAL</div></div>
+                        <div class="stat-box"><div class="stat-ring-wrap"><svg class="stat-ring-svg" viewBox="0 0 46 46"><circle class="stat-ring-bg" cx="23" cy="23" r="19"/><circle class="stat-ring-fill" id="sr-acc" cx="23" cy="23" r="19" stroke="var(--gold)" stroke-dasharray="119" stroke-dashoffset="119"/></svg></div><div class="stat-val" style="color:var(--gold)" id="stat-acc">0%</div><div class="stat-name">ACCURACY</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GAMES PAGE -->
+            <div id="games-page" class="page">
+                <div class="page-title">🎮 Select Game</div>
+                <div class="games-grid" id="gamesGrid">
+                    <!-- injected by JS -->
+                </div>
+            </div>
+
+            <!-- HISTORY PAGE -->
+            <div id="history-page" class="page">
+                <div class="page-title">Prediction History</div>
+                <div id="h-container"><div class="empty-state"><i class="fa-solid fa-clock-rotate-left"></i><p>Waiting for first result...</p></div></div>
+            </div>
+
+            <!-- PROFILE PAGE -->
+            <div id="profile-page" class="page">
+                <div class="page-title">Settings & Profile</div>
+                <div class="profile-wrap">
+                    <div class="profile-hero">
+                        <div class="profile-avatar-lg">
+                            <img src="https://safe-amber-tuwxcnc8.edgeone.app/file_00000000205c7208b324323a7231fca5.png" alt="BOSS" />
+                        </div>
+                        <div class="profile-name">BOSS × MADARA</div>
+                        <div class="profile-tag">⚡ Uchiha System Active</div>
+                    </div>
+                    <div class="profile-stats-grid">
+                        <div class="profile-stat-card"><div class="pscard-label">Best Streak</div><div class="pscard-val" id="p-best-streak" style="color:var(--gold)">0</div></div>
+                        <div class="profile-stat-card"><div class="pscard-label">Accuracy</div><div class="pscard-val" id="p-accuracy" style="color:var(--accent)">0%</div></div>
+                        <div class="profile-stat-card"><div class="pscard-label">Total Rounds</div><div class="pscard-val" id="p-total" style="color:var(--blue)">0</div></div>
+                        <div class="profile-stat-card"><div class="pscard-label">AI Engine</div><div class="pscard-val" style="font-size:14px;color:var(--accent);font-family:'MuseoModerno',sans-serif;">DUAL AI</div></div>
+                    </div>
+                    <div class="settings-card">
+                        <div class="settings-title"><i class="fa-solid fa-palette"></i> APPEARANCE</div>
+                        <div class="theme-toggle-row">
+                            <div class="theme-toggle-label"><i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeLabel">Dark Mode</span></div>
+                            <div class="toggle-switch on" id="themeToggle" onclick="toggleTheme()"><div class="toggle-knob"></div></div>
+                        </div>
+                        <div style="font-family:'MuseoModerno',sans-serif;font-size:9.5px;font-weight:700;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;margin:12px 0 9px;">ACCENT COLOR</div>
+                        <div class="color-themes-grid">
+                            <div class="color-swatch active" style="background:#ff4757" data-color="red" onclick="setColor('red',this)"></div>
+                            <div class="color-swatch" style="background:#c8f53c" data-color="lime" onclick="setColor('lime',this)"></div>
+                            <div class="color-swatch" style="background:#ff9800" data-color="orange" onclick="setColor('orange',this)"></div>
+                            <div class="color-swatch" style="background:#ffd700" data-color="yellow" onclick="setColor('yellow',this)"></div>
+                            <div class="color-swatch" style="background:#b57bee" data-color="purple" onclick="setColor('purple',this)"></div>
+                            <div class="color-swatch" style="background:#00e676" data-color="green" onclick="setColor('green',this)"></div>
+                            <div class="color-swatch" style="background:#4d90fe" data-color="blue" onclick="setColor('blue',this)"></div>
+                        </div>
+                    </div>
+                    <div class="settings-card">
+                        <div class="settings-title"><i class="fa-solid fa-wand-magic-sparkles"></i> BACKGROUND EFFECTS</div>
+                        <div class="anim-toggle-row"><div class="anim-btn on-btn" onclick="setBgAnimEnabled(true)"><i class="fa-solid fa-play"></i> ENABLE</div><div class="anim-btn off-btn" onclick="setBgAnimEnabled(false)"><i class="fa-solid fa-stop"></i> DISABLE</div></div>
+                        <div style="font-family:'MuseoModerno',sans-serif;font-size:9.5px;font-weight:700;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:9px;">SELECT EFFECT</div>
+                        <div class="fx-btns">
+                            <div class="fx-btn active" id="fx-btn-none" onclick="setFx('none',this)">⬜<br />NONE</div>
+                            <div class="fx-btn" id="fx-btn-matrix" onclick="setFx('matrix',this)">🟩<br />MATRIX</div>
+                            <div class="fx-btn" id="fx-btn-pulse" onclick="setFx('pulse',this)">🔵<br />PULSE</div>
+                            <div class="fx-btn" id="fx-btn-aurora" onclick="setFx('aurora',this)">🌈<br />AURORA</div>
+                            <div class="fx-btn" id="fx-btn-meteor" onclick="setFx('meteor',this)">☄️<br />METEOR</div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-title"><i class="fa-brands fa-telegram"></i> TELEGRAM CHANNEL</div>
+                        <a class="contact-btn telegram" href="https://t.me/+bTwqwOql9d1jN2Jl" target="_blank">
+                            <div class="contact-btn-icon"><img src="https://safe-amber-tuwxcnc8.edgeone.app/file_00000000205c7208b324323a7231fca5.png" alt="TG" /></div>
+                            <div class="contact-btn-info"><div class="contact-btn-name">Join Channel</div><div class="contact-btn-desc">Updates & Predictions</div></div><i class="fa-solid fa-arrow-right contact-btn-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-title"><i class="fa-solid fa-code"></i> DEVELOPER CONTACT</div>
+                        <a class="contact-btn developer" href="https://t.me/+bTwqwOql9d1jN2Jl" target="_blank">
+                            <div class="contact-btn-icon"><img src="https://safe-amber-tuwxcnc8.edgeone.app/file_00000000205c7208b324323a7231fca5.png" alt="Dev" /></div>
+                            <div class="contact-btn-info"><div class="contact-btn-name">Developer</div><div class="contact-btn-desc">Creator & Developer</div></div><i class="fa-solid fa-arrow-right contact-btn-arrow"></i>
+                        </a>
+                        <a class="contact-btn telegram" href="https://t.me/+bTwqwOql9d1jN2Jl" target="_blank">
+                            <div class="contact-btn-icon"><img src="https://safe-amber-tuwxcnc8.edgeone.app/file_00000000205c7208b324323a7231fca5.png" alt="Support" /></div>
+                            <div class="contact-btn-info"><div class="contact-btn-name">Support</div><div class="contact-btn-desc">Get help & report issues</div></div><i class="fa-solid fa-arrow-right contact-btn-arrow"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAV BAR (main) -->
+        <nav class="nav-bar">
+            <button class="nav-item active" onclick="nav('home-page',this,0)"><i class="fa-solid fa-house"></i><span>Home</span></button>
+            <button class="nav-item" onclick="nav('games-page',this,1)"><i class="fa-solid fa-gamepad"></i><span>Games</span></button>
+            <button class="nav-item" onclick="nav('history-page',this,2)"><i class="fa-solid fa-chart-simple"></i><span>History</span></button>
+            <button class="nav-item" onclick="nav('profile-page',this,3)"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+        </nav>
+
+        <!-- TOAST -->
+        <div id="toast"></div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+    GAME OVERLAY — PERSISTENT (NO RELOAD)
+    ════════════════════════════════════════ -->
+    <div id="gameOverlay">
+        <div class="game-header">
+            <button class="back-btn" onclick="closeGameOverlay()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <span class="game-title" id="gameOverlayTitle"><span>🎮</span> Game</span>
+            <div style="width:50px;"></div>
+        </div>
+        <div class="game-body">
+            <div class="game-loading" id="gameOverlayLoading">
+                <div class="spinner"></div>
+                <span>Loading game...</span>
+            </div>
+            <iframe id="gameOverlayFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        </div>
+        <div class="nav-bar-overlay" id="overlayNav">
+            <button class="nav-item active" data-page="home-page" onclick="overlayNav('home-page',this)"><i class="fa-solid fa-house"></i><span>Home</span></button>
+            <button class="nav-item" data-page="games-page" onclick="overlayNav('games-page',this)"><i class="fa-solid fa-gamepad"></i><span>Games</span></button>
+            <button class="nav-item" data-page="history-page" onclick="overlayNav('history-page',this)"><i class="fa-solid fa-chart-simple"></i><span>History</span></button>
+            <button class="nav-item" data-page="profile-page" onclick="overlayNav('profile-page',this)"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+    PREMIUM RESULT POPUP
+    ════════════════════════════════════════ -->
+    <div class="popup-overlay" id="resultPopup">
+        <div class="popup-box" id="popupBox">
+            <div class="popup-img-wrapper">
+                <img src="https://safe-amber-tuwxcnc8.edgeone.app/file_00000000205c7208b324323a7231fca5.png" alt="Result" />
+            </div>
+            <div class="popup-status-text" id="popupStatusText">WIN</div>
+            <div class="popup-sub-type" id="popupSubType">BIG WIN</div>
+            <div class="popup-details-box">
+                <div class="popup-detail-row">
+                    <span class="p-label">Period</span>
+                    <span class="p-val" id="popPeriod">#XXXXX</span>
+                </div>
+                <div class="popup-detail-row">
+                    <span class="p-label">Predicted</span>
+                    <span class="p-val" id="popPredicted">BIG</span>
+                </div>
+                <div class="popup-detail-row">
+                    <span class="p-label">Actual</span>
+                    <span class="p-val" id="popActual">7 (BIG)</span>
+                </div>
+                <div class="popup-detail-row" style="margin-bottom:0;">
+                    <span class="p-label">Status</span>
+                    <span class="p-badge b-win" id="popBadge">WIN</span>
+                </div>
+            </div>
+            <button class="popup-close-btn" id="popupCloseBtn" onclick="closeResultPopup()">AWESOME!</button>
+        </div>
+    </div>
+
+    <!-- ════════════════════════════════════════
+    FIREBASE SDK
+    ════════════════════════════════════════ -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js">
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js">
+    </script>
+
+    <script>
+        /* ═══════════════════════════════════════════════
+               FIREBASE CONFIG
+        ═══════════════════════════════════════════════ */
+        const firebaseConfig = {
+            apiKey: "AIzaSyAvIVsPm9bCPAvDYMAN-NZRK2bVvUIQhsk",
+            authDomain: "lakshyaweb-564de.firebaseapp.com",
+            databaseURL: "https://lakshyaweb-564de-default-rtdb.firebaseio.com",
+            projectId: "lakshyaweb-564de",
+            storageBucket: "lakshyaweb-564de.firebasestorage.app",
+            messagingSenderId: "477948756857",
+            appId: "1:477948756857:android:edf7b515155f52f7b765a8"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        /* ═══════════════════════════════════════════════
+           LOGIN — STATE & HELPERS
+        ═══════════════════════════════════════════════ */
+        const STORAGE_KEY = 'boss_madara_device';
+        const SESSION_KEY = 'boss_madara_session';
+        let deviceId = '';
+        let verifying = false;
+
+        function sanitizeKey(id) { return id.replace(/[.#$\/\[\]]/g, '_'); }
+
+        function generateDeviceId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let id = 'BOSS-';
+            for (let i = 0; i < 4; i++) id += chars[Math.floor(Math.random() * chars.length)];
+            id += '-';
+            for (let i = 0; i < 4; i++) id += chars[Math.floor(Math.random() * chars.length)];
+            return id;
+        }
+
+        function formatDate(ts) {
+            if (!ts) return 'N/A';
+            const d = new Date(ts);
+            return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit',
+                minute: '2-digit' });
+        }
+
+        function getRemainingDays(expiresAt) {
+            if (!expiresAt) return 0;
+            const diff = expiresAt - Date.now();
+            return diff <= 0 ? 0 : Math.ceil(diff / (24 * 60 * 60 * 1000));
+        }
+
+        /* ─── device id ─── */
+        function initDeviceId() {
+            let stored = localStorage.getItem(STORAGE_KEY);
+            if (stored && !stored.startsWith('BOSS-')) {
+                localStorage.removeItem(STORAGE_KEY);
+                stored = null;
+            }
+            if (!stored) {
+                stored = generateDeviceId();
+                localStorage.setItem(STORAGE_KEY, stored);
+                db.ref('devices/' + sanitizeKey(stored)).set({
+                    deviceId: stored,
+                    createdAt: firebase.database.ServerValue.TIMESTAMP,
+                    userAgent: navigator.userAgent
+                }).catch(err => console.warn('Device reg error:', err));
+            }
+            deviceId = stored;
+            document.getElementById('deviceIdDisplay').textContent = stored;
+        }
+
+        function copyDeviceId() {
+            const id = document.getElementById('deviceIdDisplay').textContent;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(id).then(showCopied).catch(() => fallbackCopy(id));
+            } else { fallbackCopy(id); }
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (_) {}
+            document.body.removeChild(ta);
+            showCopied();
+        }
+
+        function showCopied() {
+            const btn = document.getElementById('copyDeviceBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.innerHTML = '<i class="fa-regular fa-clipboard"></i>';
+                btn.classList.remove('copied'); }, 1800);
+        }
+
+        /* ─── subscription check ─── */
+        function checkSubscription(inputId, callback) {
+            const clean = inputId.trim();
+            if (!clean) { callback(null, 'EMPTY_DEVICE_ID'); return; }
+            const ref = db.ref('subscriptions/' + sanitizeKey(clean));
+            ref.once('value', (snap) => {
+                const data = snap.val();
+                if (!data) { callback(null, 'NOT_FOUND'); return; }
+                callback(data, null);
+            }, (err) => { callback(null, 'DB_ERROR');
+                console.error('Firebase error:', err); });
+        }
+
+        function updateSubscriptionUI(data) {
+            const info = document.getElementById('subInfo');
+            const badge = document.getElementById('subStatusBadge');
+            const daysEl = document.getElementById('subDaysLeft');
+            const expiryEl = document.getElementById('subExpiryDate');
+            const planEl = document.getElementById('subPlan');
+            if (!data || data === 'NOT_FOUND') { info.classList.remove('show'); return; }
+            info.classList.add('show');
+            const now = Date.now();
+            const expiresAt = data.expiresAt || 0;
+            const daysLeft = getRemainingDays(expiresAt);
+            const isActive = daysLeft > 0 && expiresAt > 0;
+            const plan = data.plan || 'PRIMIUM';
+            const isPrimium = plan.toUpperCase() === 'PRIMIUM';
+
+            badge.className = 'sub-status-badge';
+            if (isActive) {
+                if (isPrimium) { badge.classList.add('sub-status-primium');
+                    badge.textContent = '✦ PRIMIUM'; } else { badge.classList.add('sub-status-active');
+                    badge.textContent = '● ACTIVE'; }
+            } else if (expiresAt > 0) { badge.classList.add('sub-status-expired');
+                badge.textContent = '● EXPIRED'; } else { badge.classList.add('sub-status-none');
+                badge.textContent = '● NONE'; }
+
+            daysEl.className = 'sub-info-value';
+            if (isActive) { daysEl.classList.add('active');
+                daysEl.textContent = daysLeft + ' days'; } else if (expiresAt > 0) { daysEl.classList.add('expired');
+                daysEl.textContent = 'Expired'; } else { daysEl.classList.add('free');
+                daysEl.textContent = '--'; }
+
+            expiryEl.textContent = expiresAt > 0 ? formatDate(expiresAt) : '--';
+            planEl.className = 'sub-info-value';
+            if (isActive && isPrimium) { planEl.classList.add('primium');
+                planEl.textContent = '✦ PRIMIUM'; } else if (isActive) { planEl.classList.add('active');
+                planEl.textContent = plan; } else { planEl.classList.add('free');
+                planEl.textContent = plan || '--'; }
+        }
+
+        /* ─── login handler ─── */
+        function handleLogin(event) {
+            const btn = document.getElementById('loginBtn');
+            const errorEl = document.getElementById('loginError');
+            if (verifying) return;
+            verifying = true;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="loader"></span> VERIFYING...';
+            errorEl.textContent = '';
+            errorEl.className = 'login-error';
+
+            const input = document.getElementById('deviceIdInput').value.trim();
+            const currentDevice = document.getElementById('deviceIdDisplay').textContent.trim();
+            const targetId = input || currentDevice;
+            if (!targetId) { errorEl.textContent = '⚠️ No device ID found.';
+                resetBtn(); return; }
+
+            checkSubscription(targetId, (data, errType) => {
+                if (errType === 'DB_ERROR') { errorEl.textContent = '🔥 Database error. Try again.';
+                    resetBtn(); return; }
+                if (errType === 'EMPTY_DEVICE_ID') { errorEl.textContent = '⚠️ Please enter a valid Device ID.';
+                    resetBtn(); return; }
+                if (errType === 'NOT_FOUND' || !data) { errorEl.textContent = '❌ Device not registered. Contact support.';
+                    resetBtn(); return; }
+
+                const now = Date.now();
+                const expiresAt = data.expiresAt || 0;
+                const daysLeft = getRemainingDays(expiresAt);
+                if (daysLeft <= 0 && expiresAt > 0) { errorEl.textContent = '⛔ Subscription expired. Renew to access.';
+                    updateSubscriptionUI(data);
+                    resetBtn(); return; }
+                if (expiresAt <= 0) { errorEl.textContent = '⛔ No active subscription. Contact support.';
+                    updateSubscriptionUI(data);
+                    resetBtn(); return; }
+
+                // ✅ SUCCESS — show main app
+                errorEl.textContent = '✅ ACCESS GRANTED — Welcome, Uchiha!';
+                errorEl.className = 'login-error success';
+                updateSubscriptionUI(data);
+
+                const plan = data.plan || 'PRIMIUM';
+                localStorage.setItem(SESSION_KEY, JSON.stringify({
+                    deviceId: targetId,
+                    loggedInAt: Date.now(),
+                    expiresAt: expiresAt,
+                    plan: plan
+                }));
+
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> GRANTED';
+                btn.style.background = 'linear-gradient(135deg, #16a34a, #22c55e)';
+                btn.style.boxShadow = '0 8px 30px rgba(34,197,94,0.4)';
+
+                // HIDE LOGIN, SHOW APP
+                document.getElementById('loginOverlay').classList.add('hidden');
+                const app = document.getElementById('mainApp');
+                app.classList.add('visible');
+                setTimeout(initApp, 300);
+                resetBtn();
+            });
+        }
+
+        function resetBtn() {
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-shield-halved btn-icon"></i> VERIFY &amp; ENTER';
+            btn.style.background = '';
+            btn.style.boxShadow = '';
+            verifying = false;
+        }
+
+        /* ─── auto session ─── */
+        function autoFillDeviceId() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved && saved.startsWith('BOSS-')) {
+                document.getElementById('deviceIdInput').value = saved;
+            }
+        }
+
+        function checkExistingSession() {
+            try {
+                const raw = localStorage.getItem(SESSION_KEY);
+                if (!raw) return;
+                const session = JSON.parse(raw);
+                if (session.expiresAt && session.expiresAt > Date.now()) {
+                    document.getElementById('loginOverlay').classList.add('hidden');
+                    const app = document.getElementById('mainApp');
+                    app.classList.add('visible');
+                    setTimeout(initApp, 300);
+                    const errorEl = document.getElementById('loginError');
+                    errorEl.textContent = '✅ Already logged in as PRIMIUM';
+                    errorEl.className = 'login-error success';
+                    document.getElementById('loginBtn').disabled = true;
+                    document.getElementById('loginBtn').innerHTML = '<i class="fa-solid fa-crown"></i> PRIMIUM ACTIVE';
+                    document.getElementById('loginBtn').style.background = 'linear-gradient(135deg, #facc15, #eab308)';
+                    document.getElementById('loginBtn').style.color = '#0a0000';
+                    document.getElementById('loginBtn').style.boxShadow = '0 8px 30px rgba(250,204,21,0.4)';
+                    if (session.deviceId) {
+                        checkSubscription(session.deviceId, (data) => { if (data) updateSubscriptionUI(data); });
+                    }
+                } else {
+                    localStorage.removeItem(SESSION_KEY);
+                }
+            } catch (_) {}
+        }
+
+        /* ─── logout ─── */
+        function logoutUser() {
+            localStorage.removeItem(SESSION_KEY);
+            document.getElementById('mainApp').classList.remove('visible');
+            document.getElementById('loginOverlay').classList.remove('hidden');
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-shield-halved btn-icon"></i> VERIFY &amp; ENTER';
+            btn.style.background = '';
+            btn.style.boxShadow = '';
+            document.getElementById('loginError').textContent = '';
+            document.getElementById('loginError').className = 'login-error';
+            document.getElementById('subInfo').classList.remove('show');
+            document.getElementById('deviceIdInput').value = '';
+            autoFillDeviceId();
+            closeResultPopup();
+            closeGameOverlay();
+        }
+
+        /* ═══════════════════════════════════════════════
+           MAIN APP — ENGINE
+        ═══════════════════════════════════════════════ */
+        const REVERSE_PREDICTION = true;
+        let currentMode = 30;
+        let lastPeriod = null;
+        let lastPred = { size: '...', num: '?' };
+        let logs = [];
+        let stats = { wins: 0, loss: 0 };
+        let recentResults = [];
+        let bestStreak = 0;
+        let currentStreak = { type: null, count: 0 };
+        let bgAnimEnabled = true;
+        let currentFx = 'none';
+        let isDark = true;
+
+        const winAudio = new Audio('https://www.image2url.com/r2/default/audio/1782652529394-3b80147e-46c7-4dc7-a6d0-0c1042b1969a.mp3');
+        const lossAudio = new Audio('https://www.image2url.com/r2/default/audio/1782652709990-0c0a3d30-a3bd-40b0-9117-93d69730eef2.mp3');
+
+        function initApp() {
+            if (!document.querySelector('#particles .particle')) {
+                const layer = document.getElementById('particles');
+                const colors = ['rgba(200,245,60,0.5)', 'rgba(77,144,254,0.45)', 'rgba(181,123,238,0.35)',
+                    'rgba(255,255,255,0.2)'
+                ];
+                for (let i = 0; i < 24; i++) {
+                    const p = document.createElement('div');
+                    p.className = 'particle';
+                    const s = Math.random() * 3.5 + 0.8,
+                        dur = Math.random() * 22 + 14,
+                        delay = Math.random() * 22,
+                        drift = (Math.random() - 0.5) * 180,
+                        x = Math.random() * 100;
+                    p.style.cssText =
+                        `width:${s}px;height:${s}px;left:${x}%;bottom:0;background:${colors[~~(Math.random()*colors.length)]};animation-duration:${dur}s;animation-delay:${delay}s;--drift:${drift}px;`;
+                    layer.appendChild(p);
+                }
+            }
+            initCanvas();
+            initGames();
+            fetchData();
+            setInterval(() => {
+                const rem = currentMode - (new Date().getSeconds() % currentMode);
+                document.getElementById('timer').innerText = `00:${rem<10?'0'+rem:rem}`;
+                if (rem === currentMode || rem === 1) fetchData();
+            }, 1000);
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeToggle').classList.add('on');
+        }
+
+        function initCanvas() {
+            const canvas = document.getElementById('bg-canvas'),
+                ctx = canvas.getContext('2d');
+            let W, H,
+                nodes = [];
+
+            function resize() { W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight; }
+            resize();
+            window.addEventListener('resize', resize);
+
+            class Node {
+                constructor() { this.reset(); }
+                reset() { this.x = Math.random() * W;
+                    this.y = Math.random() * H;
+                    this.vx = (Math.random() - 0.5) * 0.35;
+                    this.vy = (Math.random() - 0.5) * 0.35;
+                    this.r = Math.random() * 1.5 + 0.5;
+                    this.alpha = Math.random() * 0.4 + 0.15; }
+                update() { this.x += this.vx;
+                    this.y += this.vy; if (this.x < 0 || this.x > W) this.vx *= -1; if (this.y < 0 || this.y > H) this
+                        .vy *= -1; }
+            }
+            for (let i = 0; i < 55; i++) nodes.push(new Node());
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                if (!bgAnimEnabled) {
+                    requestAnimationFrame(draw);
+                    return;
+                }
+                const accentRgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() ||
+                    '255,71,87';
+                nodes.forEach(n => {
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${accentRgb},${n.alpha})`;
+                    ctx.fill();
+                    n.update();
+                });
+                for (let i = 0; i < nodes.length; i++)
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x,
+                            dy = nodes[i].y - nodes[j].y,
+                            dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 110) {
+                            ctx.beginPath();
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.strokeStyle = `rgba(${accentRgb},${0.07*(1-dist/110)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /* ─── GAMES ─── */
+        const GAMES = [{
+            id: 'goa',
+            name: 'GOA GAME',
+            img: 'https://accessible-silver-e4rbnro9.edgeone.app/Goa%20Games%20For%20Beginners_%20Simple%20Rules,%20Big%20Fun%20(1).jpeg',
+            url: 'https://www.goagames.social/#/login'
+        }, {
+            id: '51',
+            name: '51 GAME',
+            img: 'https://coastal-crimson-bdweebih.edgeone.app/9b3cdfb7-102e-4635-bba7-f3713030c0c1.jpeg',
+            url: 'https://51gameq.com/#/login'
+        }, {
+            id: 'yaar',
+            name: 'YAAR WIN',
+            img: 'https://implicit-moccasin-eynluvyv.edgeone.app/ea04527a-488c-4dba-a0b8-6947a452d84a.jpeg',
+            url: 'https://yaarwin.app/#/login'
+        }, {
+            id: 'jai',
+            name: 'JAI CLUB',
+            img: 'https://intelligent-olive-ldunlqay.edgeone.app/1e9da639-0612-4265-b3cb-ef6aa56ac6bd.jpeg',
+            url: 'https://www.jaiclub46.com/#/login'
+        }, {
+            id: 'tiranga',
+            name: 'TIRANGA',
+            img: 'https://impressive-scarlet-gxv2l72a.edgeone.app/Tiranga%20Games%20(Official).jpeg',
+            url: 'https://tgdream.pro/#/login'
+        }];
+
+        function initGames() {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+            GAMES.forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-img-wrap">
+                        <img class="game-img" src="${g.img}" alt="${g.name}" loading="lazy" onerror="this.style.display='none'" />
+                    </div>
+                    <div class="game-name">${g.name}<small>Tap to play</small></div>
+                `;
+                card.addEventListener('click', () => {
+                    openGameOverlay(g);
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        /* ─── PERSISTENT GAME OVERLAY ─── */
+        let gameLoaded = false;
+        let currentGameUrl = '';
+
+        function openGameOverlay(game) {
+            const overlay = document.getElementById('gameOverlay');
+            document.getElementById('gameOverlayTitle').innerHTML = `<span>🎮</span> ${game.name}`;
+            const frame = document.getElementById('gameOverlayFrame');
+            const loading = document.getElementById('gameOverlayLoading');
+
+            // If same game is already loaded and overlay is visible, just return
+            if (currentGameUrl === game.url && overlay.classList.contains('show')) {
+                return;
+            }
+
+            // If same game but overlay hidden, just show it (no reload)
+            if (currentGameUrl === game.url && !overlay.classList.contains('show')) {
+                overlay.classList.add('show');
+                // Hide main nav
+                document.getElementById('mainApp').querySelector('.nav-bar').style.display = 'none';
+                syncOverlayNav();
+                return;
+            }
+
+            // New game - load it
+            currentGameUrl = game.url;
+            gameLoaded = true;
+            loading.style.display = 'flex';
+            frame.style.display = 'none';
+            frame.src = game.url;
+            overlay.classList.add('show');
+
+            frame.onload = function() {
+                loading.style.display = 'none';
+                frame.style.display = 'block';
+            };
+            setTimeout(() => {
+                if (loading.style.display !== 'none') {
+                    loading.style.display = 'none';
+                    frame.style.display = 'block';
+                }
+            }, 5000);
+
+            document.getElementById('mainApp').querySelector('.nav-bar').style.display = 'none';
+            syncOverlayNav();
+        }
+
+        function syncOverlayNav() {
+            document.querySelectorAll('#overlayNav .nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector('#overlayNav .nav-item[data-page="games-page"]').classList.add('active');
+            document.querySelectorAll('#mainApp .nav-bar .nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelectorAll('#mainApp .nav-bar .nav-item')[1].classList.add('active');
+        }
+
+        function closeGameOverlay() {
+            const overlay = document.getElementById('gameOverlay');
+            overlay.classList.remove('show');
+            // Show main nav again
+            document.getElementById('mainApp').querySelector('.nav-bar').style.display = 'flex';
+            // Sync main nav to current page
+            const activePage = document.querySelector('#mainApp .page.active');
+            if (activePage) {
+                const id = activePage.id;
+                const idx = ['home-page', 'games-page', 'history-page', 'profile-page'].indexOf(id);
+                document.querySelectorAll('#mainApp .nav-bar .nav-item').forEach((n, i) => {
+                    n.classList.toggle('active', i === idx);
+                });
+            }
+            // Sync overlay nav to same
+            document.querySelectorAll('#overlayNav .nav-item').forEach(n => n.classList.remove('active'));
+            const overlayBtns = document.querySelectorAll('#overlayNav .nav-item');
+            const idx2 = ['home-page', 'games-page', 'history-page', 'profile-page'].indexOf(
+                document.querySelector('#mainApp .page.active')?.id || 'home-page'
+            );
+            if (overlayBtns[idx2]) overlayBtns[idx2].classList.add('active');
+        }
+
+        /* ─── OVERLAY NAV ─── */
+        function overlayNav(pageId, btn) {
+            // Switch page in main app without closing overlay
+            const idx = ['home-page', 'games-page', 'history-page', 'profile-page'].indexOf(pageId);
+            const navItems = document.querySelectorAll('#mainApp .nav-bar .nav-item');
+            if (navItems[idx]) {
+                navItems[idx].click();
+            }
+            // Update overlay nav active state
+            document.querySelectorAll('#overlayNav .nav-item').forEach(n => n.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            // Keep overlay open
+        }
+
+        /* ─── prediction engine ─── */
+        function fetchData() {
+            const apis = {
+                30: 'https://draw.ar-lottery01.com/WinGo/WinGo_30S/GetHistoryIssuePage.json?ts=',
+                60: 'https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json?ts=',
+                180: 'https://draw.ar-lottery01.com/WinGo/WinGo_3M/GetHistoryIssuePage.json?ts=',
+                300: 'https://draw.ar-lottery01.com/WinGo/WinGo_5M/GetHistoryIssuePage.json?ts='
+            };
+            try {
+                fetch((apis[currentMode] || apis[30]) + Date.now())
+                    .then(r => r.json())
+                    .then(data => {
+                        const list = data.data.list;
+                        if (!list || !list.length) return;
+                        list.slice(0, 20).forEach(item => {
+                            const r = { num: parseInt(item.number), size: parseInt(item.number) >= 5 ? 'BIG' :
+                                    'SMALL', period: item.issueNumber, color: item.colour || '' };
+                            if (!recentResults.find(x => x.period === r.period)) recentResults.unshift(r);
+                        });
+                        recentResults = recentResults.slice(0, 40);
+                        const latest = list[0];
+                        const nextP = (BigInt(latest.issueNumber) + 1n).toString();
+                        document.getElementById('period-num').innerText = nextP.slice(0, 4) + 'XXXXX' + nextP.slice(-5);
+                        const s1 = quantumPatternEngine(recentResults, nextP);
+                        const s2 = neuralMomentumEngine(recentResults, nextP);
+                        let final = getFinalPrediction(s1, s2);
+                        if (REVERSE_PREDICTION) {
+                            final.size = final.size === 'BIG' ? 'SMALL' : 'BIG';
+                            final.num = 9 - final.num;
+                        }
+                        renderMainPrediction(final);
+                        renderStreakDisplay();
+                        renderPatternDisplay();
+                        if (lastPeriod && lastPeriod === latest.issueNumber) {
+                            const actualSize = parseInt(latest.number) >= 5 ? 'BIG' : 'SMALL';
+                            handleResult(lastPred.size === actualSize, latest.issueNumber, lastPred, actualSize, parseInt(
+                                latest.number));
+                        }
+                        lastPeriod = nextP;
+                        lastPred = { size: final.size, num: final.num };
+                    })
+                    .catch(e => { document.getElementById('predict-text').innerText = 'ERR'; });
+            } catch (e) { document.getElementById('predict-text').innerText = 'ERR'; }
+        }
+
+        function getFinalPrediction(s1, s2) { return consensusEngine(s1, s2); }
+
+        function quantumPatternEngine(results, nextPeriod) {
+            if (results.length < 3) { const seed = parseInt(nextPeriod.slice(-4));
+                const n = (seed * 7 + 3) % 10; return { size: n >= 5 ? 'BIG' : 'SMALL', num: n, conf: 0.55 }; }
+            const scores = { BIG: 0, SMALL: 0 };
+            const n = results.length;
+            const seed = parseInt(nextPeriod.slice(-5));
+            results.slice(0, Math.min(8, n)).forEach((r, i) => { scores[r.size] += Math.pow(0.75, i) * 0.4; });
+            let zigzag = 0;
+            for (let i = 0; i < Math.min(6, n - 1); i++) { if (results[i].size !== results[i + 1].size) zigzag++; }
+            if (zigzag / Math.min(5, n - 1) > 0.7) scores[results[0].size === 'BIG' ? 'SMALL' : 'BIG'] += 0.45;
+            const last20 = results.slice(0, Math.min(20, n));
+            let BB = 0,
+                BS = 0,
+                SB = 0,
+                SS = 0;
+            for (let i = 0; i < last20.length - 1; i++) {
+                const a = last20[i + 1].size,
+                    b = last20[i].size;
+                if (a === 'BIG' && b === 'BIG') BB++;
+                else if (a === 'SMALL' && b === 'BIG') BS++;
+                else if (a === 'BIG' && b === 'SMALL') SB++;
+                else SS++;
+            }
+            const lastType = results[0].size;
+            if (lastType === 'BIG') { const t = BB + BS || 1;
+                scores.BIG += (BB / t) * 0.5;
+                scores.SMALL += (BS / t) * 0.5; } else { const t = SB + SS || 1;
+                scores.BIG += (SB / t) * 0.5;
+                scores.SMALL += (SS / t) * 0.5; }
+            const last15 = results.slice(0, Math.min(15, n));
+            const bigC = last15.filter(r => r.size === 'BIG').length,
+                smallC = last15.length - bigC;
+            const imb = Math.abs(bigC - smallC) / last15.length;
+            if (bigC > smallC + 3) scores.SMALL += imb * 0.5;
+            else if (smallC > bigC + 3) scores.BIG += imb * 0.5;
+            let consec = 0;
+            const headType = results[0].size;
+            for (let r of results) { if (r.size === headType) consec++;
+                else break; }
+            if (consec >= 3) scores[headType === 'BIG' ? 'SMALL' : 'BIG'] += (1 - Math.pow(0.48, consec)) * 0.4;
+            else scores[headType] += 0.15;
+            if (n >= 3) { const [r0, r1, r2] = results; if (r0.size === r1.size && r1.size === r2.size) scores[r0.size ===
+                    'BIG' ? 'SMALL' : 'BIG'] += 0.35;
+                else if (r0.size !== r1.size && r1.size !== r2.size && r0.size === r2.size) scores[r0.size] += 0.25; }
+            const winner = scores.BIG >= scores.SMALL ? 'BIG' : 'SMALL';
+            const total = Math.abs(scores.BIG) + Math.abs(scores.SMALL) || 1;
+            const conf = Math.min(0.96, Math.max(0.52, Math.abs(scores.BIG - scores.SMALL) / total + 0.5));
+            const numArr = winner === 'BIG' ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+            const num = numArr[(seed + consec * 3) % 5];
+            return { size: winner, num, conf };
+        }
+
+        function neuralMomentumEngine(results, nextPeriod) {
+            if (results.length < 3) { const seed = parseInt(nextPeriod.slice(-4));
+                const n = (seed * 11 + 5) % 10; return { size: n >= 5 ? 'BIG' : 'SMALL', num: n, conf: 0.55 }; }
+            const scores = { BIG: 0, SMALL: 0 };
+            const seed = parseInt(nextPeriod.slice(-5));
+            const n = results.length;
+            let streakLen = 0;
+            const streakType = results[0].size;
+            for (let r of results) { if (r.size === streakType) streakLen++;
+                else break; }
+            const momentumDecay = Math.pow(0.6, Math.max(0, streakLen - 2));
+            if (streakLen <= 2) scores[streakType] += 0.6 * momentumDecay;
+            else if (streakLen >= 5) scores[streakType === 'BIG' ? 'SMALL' : 'BIG'] += 0.65;
+            else scores[streakType] += 0.2;
+            const last8 = results.slice(0, Math.min(8, n));
+            let trans = 0;
+            for (let i = 1; i < last8.length; i++) { if (last8[i].size !== last8[i - 1].size) trans++; }
+            const entropy = trans / (last8.length - 1 || 1);
+            if (entropy > 0.75) scores[results[0].size] += 0.3;
+            else if (entropy < 0.25) scores[streakType === 'BIG' ? 'SMALL' : 'BIG'] += 0.3;
+            else scores[results[0].size] += 0.1;
+            if (n >= 10) {
+                const r5b = results.slice(0, 5).filter(r => r.size === 'BIG').length;
+                const p5b = results.slice(5, 10).filter(r => r.size === 'BIG').length;
+                const trend = r5b - p5b;
+                if (trend >= 2) scores.SMALL += 0.25;
+                else if (trend <= -2) scores.BIG += 0.25;
+            }
+            const winner = scores.BIG >= scores.SMALL ? 'BIG' : 'SMALL';
+            const total = Math.abs(scores.BIG) + Math.abs(scores.SMALL) || 1;
+            const conf = Math.min(0.96, Math.max(0.52, Math.abs(scores.BIG - scores.SMALL) / total + 0.5));
+            const numArr = winner === 'BIG' ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+            const num = numArr[(seed + streakLen * 7) % 5];
+            return { size: winner, num, conf };
+        }
+
+        function consensusEngine(s1, s2) {
+            if (s1.size === s2.size) {
+                const conf = Math.min(0.97, (s1.conf + s2.conf) / 2 + 0.08);
+                return { size: s1.size, num: Math.round((s1.num + s2.num) / 2), conf, consensus: 'STRONG',
+                agreement: true };
+            } else {
+                const winner = s1.conf >= s2.conf ? s1 : s2;
+                const conf = Math.max(0.50, Math.max(s1.conf, s2.conf) - 0.05);
+                return { size: winner.size, num: winner.num, conf, consensus: 'SPLIT', agreement: false };
+            }
+        }
+
+        function renderMainPrediction(final) {
+            const predEl = document.getElementById('predict-text');
+            predEl.className = 'pred-result-big ' + (final.size === 'BIG' || final.size === 'SMALL' ? final.size :
+            'pending');
+            predEl.innerText = final.size;
+            document.getElementById('predict-num').innerText = final.num;
+            const pct = Math.round(final.conf * 100),
+                circ = 170;
+            document.getElementById('conf-ring').style.strokeDashoffset = circ - (circ * final.conf);
+            document.getElementById('conf-pct').innerText = pct + '%';
+            const ringColor = pct >= 75 ? 'var(--accent)' : pct >= 60 ? 'var(--orange)' : 'var(--red)';
+            document.getElementById('conf-ring').style.stroke = ringColor;
+            document.getElementById('conf-pct').style.color = ringColor;
+            document.getElementById('main-consensus-tag').innerText = final.agreement ? 'CONSENSUS' : 'SPLIT';
+        }
+
+        function renderStreakDisplay() {
+            if (!recentResults.length) return;
+            let count = 0;
+            const type = recentResults[0].size;
+            for (let r of recentResults) { if (r.size === type) count++;
+                else break; }
+            currentStreak = { type, count };
+            if (count > bestStreak) { bestStreak = count;
+                document.getElementById('p-best-streak').innerText = bestStreak; }
+            document.getElementById('streak-count').innerText = count;
+            document.getElementById('streak-type').innerText = type + ' STREAK';
+            document.getElementById('streak-icon').innerText = count >= 5 ? '🔥' : count >= 3 ? '⚡' : count >= 2 ? '▶' :
+            '·';
+        }
+
+        function renderPatternDisplay() {
+            const c = document.getElementById('pattern-display');
+            if (recentResults.length < 3) { c.innerHTML =
+                    '<div style="font-family:\'MuseoModerno\',sans-serif;font-size:10px;color:var(--text-muted);font-weight:600;">COLLECTING...</div>';
+                return; }
+            const last7 = recentResults.slice(0, 7).reverse();
+            c.innerHTML = last7.map(r => `<div class="pb ${r.size==='BIG'?'B':'S'}">${r.size==='BIG'?'B':'S'}</div>`)
+                .join('') + '<div class="pb next">?</div>';
+        }
+
+        /* ─── RESULT HANDLER ─── */
+        function handleResult(win, period, pred, actualSize, actualNum) {
+            win ? stats.wins++ : stats.loss++;
+            updateStats();
+            showToast(win, actualSize, actualNum);
+            addLog(period, pred.size, actualSize, actualNum, win);
+
+            if (win) {
+                winAudio.currentTime = 0;
+                winAudio.play().catch(e => console.log('Audio play error:', e));
+            } else {
+                lossAudio.currentTime = 0;
+                lossAudio.play().catch(e => console.log('Audio play error:', e));
+            }
+
+            showResultPopup(win, period, pred.size, actualSize, actualNum);
+        }
+
+        function showResultPopup(win, period, predSize, actualSize, actualNum) {
+            const overlay = document.getElementById('resultPopup');
+            const box = document.getElementById('popupBox');
+            const statusText = document.getElementById('popupStatusText');
+            const subType = document.getElementById('popupSubType');
+
+            document.getElementById('popPeriod').textContent = '#' + period;
+            document.getElementById('popPredicted').textContent = predSize;
+
+            const actualSide = Number(actualNum) >= 5 ? 'BIG' : 'SMALL';
+            document.getElementById('popActual').textContent = actualNum + ' (' + actualSide + ')';
+
+            const badge = document.getElementById('popBadge');
+            box.className = 'popup-box';
+
+            if (win) {
+                box.classList.add('win-border');
+                statusText.textContent = actualSide + ' WIN!';
+                statusText.className = 'popup-status-text text-win';
+                subType.textContent = actualSide + ' PREDICTOR SUCCESS';
+                badge.textContent = 'WIN';
+                badge.className = 'p-badge b-win';
+                document.getElementById('popupCloseBtn').textContent = '🔥 AWESOME!';
+            } else {
+                box.classList.add('loss-border');
+                statusText.textContent = 'SYSTEM LOSS';
+                statusText.className = 'popup-status-text text-loss';
+                subType.textContent = 'PATTERN MISMATCH';
+                badge.textContent = 'LOSS';
+                badge.className = 'p-badge b-loss';
+                document.getElementById('popupCloseBtn').textContent = '😔 TRY AGAIN';
+            }
+
+            overlay.classList.add('active');
+            if (window._popupTimer) clearTimeout(window._popupTimer);
+            window._popupTimer = setTimeout(closeResultPopup, 5000);
+        }
+
+        function closeResultPopup() {
+            document.getElementById('resultPopup').classList.remove('active');
+            if (window._popupTimer) { clearTimeout(window._popupTimer);
+                window._popupTimer = null; }
+        }
+
+        function updateStats() {
+            const total = stats.wins + stats.loss;
+            const winRate = total > 0 ? Math.round((stats.wins / total) * 100) : 0;
+            const lossRate = 100 - winRate;
+            document.getElementById('stat-wins').innerText = stats.wins;
+            document.getElementById('stat-loss').innerText = stats.loss;
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-acc').innerText = winRate + '%';
+            document.getElementById('p-accuracy').innerText = winRate + '%';
+            document.getElementById('p-total').innerText = total;
+            const circ = 119;
+            const setR = (id, pct) => { document.getElementById(id).style.strokeDashoffset = circ - (circ * pct / 100); };
+            setR('sr-win', winRate);
+            setR('sr-loss', lossRate);
+            setR('sr-total', Math.min(100, total * 5));
+            setR('sr-acc', winRate);
+        }
+
+        function addLog(period, pred, actualSize, actualNum, win) {
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+            logs.unshift({ period, pred, actualSize, actualNum, win, time });
+            const cont = document.getElementById('h-container');
+            cont.innerHTML = logs.map(l =>
+                `<div class="log-card ${l.win?'log-win':'log-loss'}"><div class="log-row1"><div class="log-period-id">ID: ${l.period}</div><div class="log-time-tag">${l.time}</div></div><div class="log-row2"><div class="log-item"><div class="log-item-label">Predicted</div><div class="log-item-val ${l.pred==='BIG'?'B':'S'}">${l.pred}</div></div><div class="log-item"><div class="log-item-label">Actual</div><div class="log-item-val ${l.actualSize==='BIG'?'B':'S'}">${l.actualSize}</div></div><div class="log-item" style="text-align:center"><div class="log-item-label">Number</div><div class="log-item-val num">${l.actualNum}</div></div><div class="log-badge ${l.win?'win':'loss'}"><i class="fa-solid ${l.win?'fa-check':'fa-xmark'}"></i> ${l.win?'WIN':'LOSS'}</div></div></div>`
+            ).join('');
+        }
+
+        function showToast(win, actualSize, actualNum) {
+            const t = document.getElementById('toast');
+            t.className = win ? 'win' : 'loss';
+            t.innerHTML = win ? `<i class="fa-solid fa-circle-check"></i> WIN — ${actualSize} (${actualNum})` :
+                `<i class="fa-solid fa-circle-xmark"></i> LOSS — ${actualSize} (${actualNum})`;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        /* ─── UI controls ─── */
+        function activateTab(el, m) {
+            currentMode = m;
+            document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            recentResults = [];
+            currentStreak = { type: null, count: 0 };
+            fetchData();
+        }
+
+        function nav(id, el, idx) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            el.classList.add('active');
+            // Sync overlay nav too
+            document.querySelectorAll('#overlayNav .nav-item').forEach(n => n.classList.remove('active'));
+            const overlayBtns = document.querySelectorAll('#overlayNav .nav-item');
+            if (overlayBtns[idx]) overlayBtns[idx].classList.add('active');
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme');
+            const isDark = current === 'dark';
+            const newTheme = isDark ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            const toggle = document.getElementById('themeToggle');
+            toggle.classList.toggle('on', newTheme === 'dark');
+            document.getElementById('themeIcon').className = newTheme === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+            document.getElementById('themeLabel').textContent = newTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
+        }
+
+        function setColor(color, el) {
+            document.documentElement.setAttribute('data-color', color);
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+            if (el) el.classList.add('active');
+        }
+
+        let matrixRAF, pulseInterval, meteorInterval;
+
+        function clearAllFx() {
+            cancelAnimationFrame(matrixRAF);
+            clearInterval(pulseInterval);
+            clearInterval(meteorInterval);
+            document.querySelectorAll('.bg-effect').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.pulse-ring,.aurora-band,.meteor').forEach(el => el.remove());
+        }
+
+        function setFx(fx, el) {
+            clearAllFx();
+            currentFx = fx;
+            document.querySelectorAll('.fx-btn').forEach(b => b.classList.remove('active'));
+            if (el) el.classList.add('active');
+            if (!bgAnimEnabled) return;
+            if (fx === 'matrix') startMatrix();
+            else if (fx === 'pulse') startPulse();
+            else if (fx === 'aurora') startAurora();
+            else if (fx === 'meteor') startMeteor();
+        }
+
+        function startMatrix() {
+            const canvas = document.createElement('canvas');
+            canvas.className = 'bg-effect';
+            canvas.id = 'fx-matrix';
+            canvas.style.cssText =
+                'position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.3;width:100%;height:100%;';
+            document.body.appendChild(canvas);
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const cols = Math.floor(canvas.width / 16),
+                drops = Array(cols).fill(1);
+            const chars = 'REZIMODS01BIG SMALL10ABCDEF';
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(6,6,15,0.06)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                const accentRgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+                ctx.fillStyle = `rgba(${accentRgb},0.65)`;
+                ctx.font = '13px MuseoModerno, monospace';
+                drops.forEach((y, i) => {
+                    ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 16, y * 16);
+                    if (y * 16 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                });
+                matrixRAF = requestAnimationFrame(drawMatrix);
+            }
+            drawMatrix();
+        }
+
+        function startPulse() {
+            const el = document.createElement('div');
+            el.id = 'fx-pulse';
+            el.className = 'bg-effect';
+            el.style.cssText =
+                'position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;';
+            document.body.appendChild(el);
+
+            function addRing() {
+                const ring = document.createElement('div');
+                ring.className = 'pulse-ring';
+                const size = Math.random() * 180 + 80,
+                    x = Math.random() * 100,
+                    y = Math.random() * 100;
+                const accentRgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+                ring.style.cssText =
+                    `position:absolute;border-radius:50%;border:1px solid rgba(${accentRgb},0.15);width:${size}px;height:${size}px;left:${x}%;top:${y}%;animation:pulseRing ${Math.random()*3+4}s ease-out infinite;animation-delay:${Math.random()*2}s;`;
+                el.appendChild(ring);
+                setTimeout(() => ring.remove(), 8000);
+            }
+            if (!document.getElementById('pulseRingStyle')) {
+                const style = document.createElement('style');
+                style.id = 'pulseRingStyle';
+                style.textContent =
+                    '@keyframes pulseRing{0%{transform:scale(0.2);opacity:0.8}100%{transform:scale(2);opacity:0}}';
+                document.head.appendChild(style);
+            }
+            for (let i = 0; i < 5; i++) addRing();
+            pulseInterval = setInterval(addRing, 900);
+        }
+
+        function startAurora() {
+            const el = document.createElement('div');
+            el.id = 'fx-aurora';
+            el.className = 'bg-effect';
+            el.style.cssText =
+                'position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;';
+            document.body.appendChild(el);
+            const colors = [`rgba(var(--accent-rgb),0.13)`, `rgba(77,144,254,0.09)`, `rgba(181,123,238,0.07)`,
+                `rgba(var(--accent-rgb),0.09)`
+            ];
+            [8, 22, 45, 65, 82].forEach((top, i) => {
+                const band = document.createElement('div');
+                band.className = 'aurora-band';
+                band.style.cssText =
+                    `position:absolute;left:-20%;width:140%;height:60px;top:${top}%;background:${colors[i%colors.length]};border-radius:50%;filter:blur(40px);animation:auroraSway ${5+i*1.5}s ease-in-out infinite alternate;animation-delay:${i*1.2}s;`;
+                el.appendChild(band);
+            });
+            if (!document.getElementById('auroraStyle')) {
+                const style = document.createElement('style');
+                style.id = 'auroraStyle';
+                style.textContent =
+                    '@keyframes auroraSway{0%{transform:translateX(-80px) scale(1)}100%{transform:translateX(80px) scale(1.2)}}';
+                document.head.appendChild(style);
+            }
+        }
+
+        function startMeteor() {
+            const el = document.createElement('div');
+            el.id = 'fx-meteor';
+            el.className = 'bg-effect';
+            el.style.cssText =
+                'position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;';
+            document.body.appendChild(el);
+
+            function addMeteor() {
+                const m = document.createElement('div');
+                m.className = 'meteor';
+                const len = Math.random() * 90 + 40,
+                    x = Math.random() * 100,
+                    dur = Math.random() * 2 + 1;
+                const accentRgb = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+                m.style.cssText =
+                    `position:absolute;top:-30px;left:${x}%;width:2px;height:${len}px;background:linear-gradient(180deg,rgba(${accentRgb},0.9),transparent);transform:rotate(${Math.random()*30-15}deg);animation:meteorFall ${dur}s linear forwards;animation-delay:${Math.random()}s;`;
+                el.appendChild(m);
+                setTimeout(() => m.remove(), (dur + 1.5) * 1000);
+            }
+            if (!document.getElementById('meteorStyle')) {
+                const style = document.createElement('style');
+                style.id = 'meteorStyle';
+                style.textContent =
+                    '@keyframes meteorFall{0%{transform:translateY(0) rotate(-20deg) scale(1);opacity:1}100%{transform:translateY(110vh) rotate(20deg) scale(0.2);opacity:0}}';
+                document.head.appendChild(style);
+            }
+            for (let i = 0; i < 8; i++) setTimeout(() => addMeteor(), i * 300);
+            meteorInterval = setInterval(addMeteor, 420);
+        }
+
+        function setBgAnimEnabled(on) {
+            bgAnimEnabled = on;
+            document.querySelectorAll('.bg-orb,.scanline,.particles-layer').forEach(o => o.style.opacity = on ? '' : '0');
+            if (!on) clearAllFx();
+            else setFx(currentFx, document.getElementById('fx-btn-' + currentFx));
+        }
+
+        /* ─── init ─── */
+        document.querySelector('.login-btn').addEventListener('click', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left,
+                y = e.clientY - rect.top;
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple-effect';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.style.width = ripple.style.height = '60px';
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        document.getElementById('deviceIdInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault();
+                handleLogin(e); }
+        });
+
+        document.getElementById('deviceIdInput').addEventListener('blur', function() {
+            const val = this.value.trim();
+            if (val && val.startsWith('BOSS-')) {
+                checkSubscription(val, (data, errType) => { if (data && errType === null) updateSubscriptionUI(
+                    data); });
+            }
+        });
+
+        document.getElementById('resultPopup').addEventListener('click', function(e) {
+            if (e.target === this) closeResultPopup();
+        });
+
+        /* ─── BOOT ─── */
+        (function boot() {
+            initDeviceId();
+            autoFillDeviceId();
+            checkExistingSession();
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.documentElement.setAttribute('data-color', 'red');
+        })();
+    </script>
+
+</body>
+</html>
